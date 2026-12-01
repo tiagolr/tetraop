@@ -19,7 +19,11 @@ void PowerCurve::parameterChanged(const juce::String& parameterID, float newValu
 {
 	(void)parameterID;
 	(void)newValue;
-	juce::MessageManager::callAsync([this]() { repaint(); });
+	juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 void PowerCurve::setParam(juce::String pid)

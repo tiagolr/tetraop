@@ -130,5 +130,9 @@ void FmMatrixPanel::toggleUIComponents()
 	for (auto& knob : rm)
 		knob->setVisible(editor.audioProcessor.showRMMatrix);
 
-	MessageManager::callAsync([this] { repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }

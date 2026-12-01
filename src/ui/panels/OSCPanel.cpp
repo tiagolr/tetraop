@@ -338,7 +338,11 @@ void OSCPanel::toggleUIComponents()
 		morph->name = "Frame";
 	}
 
-	MessageManager::callAsync([this] { repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 void OSCPanel::showDistortionMenu()

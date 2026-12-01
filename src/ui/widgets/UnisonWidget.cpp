@@ -29,7 +29,11 @@ void UnisonWidget::parameterChanged(const juce::String& parameterID, float newVa
     (void)parameterID;
     (void)newValue;
 
-    juce::MessageManager::callAsync([this] { repaint(); });
+    juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->repaint();
+    });
 }
 
 void UnisonWidget::mouseDown(const MouseEvent& e)

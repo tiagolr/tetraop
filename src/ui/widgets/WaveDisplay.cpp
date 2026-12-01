@@ -55,7 +55,11 @@ void WaveDisplay::parameterChanged(const juce::String& parameterID, float newVal
         wtdisplay.setParams(p);
     }
 
-    juce::MessageManager::callAsync([this] { toggleUIComponents(); });
+    juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->toggleUIComponents();
+    });
 }
 
 void WaveDisplay::timerCallback()

@@ -26,7 +26,11 @@ ModulatorsPanel::~ModulatorsPanel()
 
 void ModulatorsPanel::parameterChanged(const juce::String&, float)
 {
-	MessageManager::callAsync([this]{ toggleUIComponents(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->toggleUIComponents();
+	});
 }
 
 void ModulatorsPanel::paint(Graphics& g)
@@ -50,5 +54,9 @@ void ModulatorsPanel::resized()
 
 void ModulatorsPanel::toggleUIComponents()
 {
-	MessageManager::callAsync([this] { repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }

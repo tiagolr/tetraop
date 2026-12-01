@@ -135,9 +135,17 @@ void EnvDisplay::parameterChanged(const juce::String& parameterID, float newValu
     (void)newValue;
 
     if (parameterID.endsWith("_mode"))
-        juce::MessageManager::callAsync([this] { toggleUIComponents(); });
+        juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+        {
+            if (safeThis != nullptr)
+                safeThis->toggleUIComponents();
+        });
 
-    juce::MessageManager::callAsync([this]() { repaint();  });
+    juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->repaint();
+    });
 }
 
 int EnvDisplay::getSection(const juce::MouseEvent& e)

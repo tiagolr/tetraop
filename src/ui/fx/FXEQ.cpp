@@ -47,7 +47,11 @@ void FXEQ::parameterChanged(const juce::String& parameterID, float newValue)
 {
 	(void)parameterID;
 	(void)newValue;
-	juce::MessageManager::callAsync([this] { repaint(); });
+	juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 void FXEQ::onActiveToggle()

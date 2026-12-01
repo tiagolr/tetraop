@@ -137,7 +137,11 @@ void Header::timerCallback()
 
 void Header::parameterChanged(const juce::String&, float)
 {
-	MessageManager::callAsync([this]{ toggleUIComponents(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->toggleUIComponents();
+	});
 }
 
 void Header::paint(Graphics& g)
@@ -212,7 +216,11 @@ void Header::resized()
 
 void Header::toggleUIComponents()
 {
-	MessageManager::callAsync([this] { repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 static const PresetManager::FileTree::FileEntry* findFileById(

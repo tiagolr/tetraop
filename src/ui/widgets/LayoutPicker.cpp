@@ -292,7 +292,11 @@ void LayoutPicker::parameterChanged(const juce::String& pid, float val)
     if (pid == "layout" && val != 10.f)
         editBtn.setVisible(false);
 
-	MessageManager::callAsync([this]{ repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 

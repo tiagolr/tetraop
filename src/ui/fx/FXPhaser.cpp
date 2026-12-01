@@ -48,7 +48,11 @@ FXPhaser::~FXPhaser()
 
 void FXPhaser::parameterChanged(const juce::String&, float)
 {
-    juce::MessageManager::callAsync([this] { toggleUIComponents(); });
+    juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->toggleUIComponents();
+    });
 }
 
 void FXPhaser::onActiveToggle()

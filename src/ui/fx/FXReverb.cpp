@@ -56,11 +56,14 @@ void FXReverb::parameterChanged(const juce::String& parameterID, float newValue)
 {
 	(void)parameterID;
 	(void)newValue;
-	juce::MessageManager::callAsync([this]
+	juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
 		{
-            toggleUIComponents();
-			repaint();
-		});
+			safeThis->toggleUIComponents();
+			safeThis->repaint();
+		}
+	});
 }
 
 void FXReverb::onActiveToggle()

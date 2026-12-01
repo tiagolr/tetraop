@@ -369,7 +369,11 @@ void TetraOPAudioProcessorEditor::selectTab(int tab)
 
 void TetraOPAudioProcessorEditor::parameterChanged(const juce::String&, float)
 {
-    MessageManager::callAsync([this] { toggleUIComponents(); });
+    MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->toggleUIComponents();
+    });
 };
 
 void TetraOPAudioProcessorEditor::paint(Graphics& g)

@@ -67,7 +67,11 @@ GlobalsPanel::~GlobalsPanel()
 
 void GlobalsPanel::parameterChanged(const juce::String&, float)
 {
-	MessageManager::callAsync([this]{ toggleUIComponents(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->toggleUIComponents();
+	});
 }
 
 void GlobalsPanel::paint(Graphics& g)
@@ -139,5 +143,9 @@ void GlobalsPanel::resized()
 
 void GlobalsPanel::toggleUIComponents()
 {
-	MessageManager::callAsync([this] { repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }

@@ -194,7 +194,11 @@ void LFODisplay::parameterChanged(const juce::String& parameterID, float newValu
     else if (parameterID == "lfo_grid_snap") {
         display->snap = (bool)newValue;
     }
-    juce::MessageManager::callAsync([this]() { toggleUIComponents(); });
+    juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->toggleUIComponents();
+    });
 }
 
 void LFODisplay::connect(juce::String id)

@@ -14,7 +14,11 @@ ValuePicker::~ValuePicker()
 
 void ValuePicker::parameterChanged(const juce::String&, float)
 {
-	MessageManager::callAsync([this]{ repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 void ValuePicker::setParam(String id)

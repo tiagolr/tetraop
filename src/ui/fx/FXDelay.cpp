@@ -84,7 +84,11 @@ void FXDelay::parameterChanged(const juce::String& parameterID, float newValue)
 {
 	(void)parameterID;
 	(void)newValue;
-	juce::MessageManager::callAsync([this] { toggleUIComponents(); });
+	juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->toggleUIComponents();
+	});
 }
 
 void FXDelay::onActiveToggle()

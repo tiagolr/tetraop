@@ -265,7 +265,11 @@ void FilterPanel::toggleUIComponents()
 	drive->setEnabled(on);
 	mix->setEnabled(on);
 
-	MessageManager::callAsync([this] { repaint(); });
+	MessageManager::callAsync([safeThis = juce::Component::SafePointer(this)]
+	{
+		if (safeThis != nullptr)
+			safeThis->repaint();
+	});
 }
 
 void FilterPanel::showTypeMenu()
